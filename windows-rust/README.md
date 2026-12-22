@@ -1,46 +1,69 @@
-# SpektraLab-WinRust · Unofficial Windows port
+# SpektraLab-WinRust for Windows
 
-**English** · [简体中文](README.zh-CN.md) · [Fork home](../README.md)
+**English** · [简体中文](README.zh-CN.md) · [Project home](../README.md) · [Contributing](CONTRIBUTING.md)
 
-Start with one frame, keep the paper fixed and change the film. Watch how the sky rolls into the highlights and how the shadows shift. This Windows 11 darkroom runs the film and print simulation on the GPU using Rust, WGSL, wgpu and Direct3D 12.
+## Build and launch
 
-This personal source fork follows the interface, rendering implementation and workflow of [SpektraLab](https://github.com/JamesQiu2005/SpektraLab). The film model and 28 original profiles come from Andrea Volpato’s [spektrafilm](https://github.com/andreavolpato/spektrafilm). The upstream team maintains [its own Windows clients](../README.md#windows-and-linux). This Rust port is independently maintained and has no upstream endorsement.
+Download or clone the full [SpektraLab-WinRust repository](https://github.com/bownyyyy/SpektraLab-WinRust). This directory contains the Windows client. The setup script also reads the stock catalog, print lookup tables and other resources from the rest of the checkout.
 
-![The Windows Develop view with the histogram, film and paper controls, and a generated sunset skyline.](docs/images/develop.en.png)
+| Component | Requirement |
+| --- | --- |
+| OS and GPU | Windows 11 x64 and a Direct3D 12 GPU |
+| Rust | Version 1.95 or newer for `x86_64-pc-windows-msvc` |
+| Windows toolchain | Visual Studio C++ Build Tools with the Windows SDK |
+| Python | Python 3.14 can use `compression.zstd`. For 3.9–3.13, run `python -m pip install zstandard` first. |
 
-*Offscreen capture of the Windows UI. The scene, filename and camera readings are synthetic.*
-
-## Build from source
-
-Use Windows 11 x64, a Direct3D 12 GPU, Visual Studio C++ Build Tools with the Windows SDK and Rust 1.95 or newer for `x86_64-pc-windows-msvc`. Check out the entire fork so the setup script can read its engine resources.
-
-Open PowerShell at the **fork root**. Python 3.14 includes Zstandard support. With Python 3.9–3.13, run `python -m pip install zstandard` first. Cargo downloads locked dependencies on the first build unless cached.
+Open PowerShell at the repository root. Skip the first line if you are already in `windows-rust/`.
 
 ```powershell
-cd windows-rust
+Set-Location .\windows-rust
 python scripts/prepare_assets.py
-cargo build --locked -p spk-app
-.\target\debug\SpektraLab-WinRust.exe
+cargo build --release --locked -p spk-app
+.\target\release\SpektraLab-WinRust.exe
 ```
 
-The script checks the [asset inventory](docs/ASSET_SOURCES.tsv) and copies or compresses files locally into `assets/spektralab/`. Run it again after updating the fork. If it reports `Unexpected asset contents`, check the indicated source file and revision before rebuilding. The running application reads both `assets/` and `src/spektrafilm/data/` from disk. Python is only a setup and test tool.
+The script checks local files against the [asset inventory](docs/ASSET_SOURCES.tsv) and prepares runtime copies. Run it again after updating the checkout. Cargo downloads any uncached dependencies on the first build.
 
-## Develop a first image
+For subsequent launches, run the EXE directly. The application runs without Python. Keep `windows-rust/assets/` and `windows-rust/src/spektrafilm/data/` in place so it can find the runtime files.
 
-1. Use the built-in scene or create a disposable catalog in **Library** and press `Ctrl+Shift+I` to import a copy of a photo.
-2. In **Develop → Film & Paper**, choose Portra 400 and Portra Endura. Switch to Gold 200 while keeping the paper fixed. Press `Y` to compare against the original.
-3. In **Edit**, adjust a curve and undo with `Ctrl+Z`. Press `Ctrl+E` to export a JPEG to an empty folder. Reopen the file and check its dimensions and color.
+## Import and organize photos
 
-The catalog contains 121 camera stocks and 9 print stocks. Some pairings are unavailable. HEIF export depends on Windows codecs. RAW geometry, color and HDR display results need verification per camera and display. See [Windows validation coverage](WINDOWS_MAC_PARITY.md) and [Panasonic RAW checks](docs/WINDOWS_PANASONIC_RAW_ACCEPTANCE.md).
+In **Library**, select **＋** at the bottom of the left sidebar.
 
-## Local commands
+- **Starting fresh?** Choose **New Catalog…**, then press `Ctrl+Shift+I` to import photos. By default, the catalog references originals in place. Copying them into the catalog uses additional disk space.
+- **Opening an existing catalog?** Choose **Open Catalog or Folder…**. If Windows shows the `.spkcatalog` as a directory, use **Link a Folder…** and select the catalog directory itself. The app recognizes the database inside.
+- **Keeping two edits?** Select the image and press `F3` to clone the current variant before changing the film or paper. Use `F2` for a fresh variant.
 
-From `windows-rust/`, run `.\target\debug\SpektraLab-WinRust.exe cli tools` to inspect the available tools. The `mcp` subcommand connects over the local named pipe. To use an existing MCP client, update the command to `SpektraLab-WinRust.exe` and copy the new configuration from Settings. The default pipe is `\\.\pipe\SpektraLab-WinRust-Agent-<USERNAME>`. The port accepts `SPEKTRALAB_WINRUST_` environment overrides before their original `SPEKTRALAB_` equivalents, including `ROOT`, `BACKEND`, `LOCALE_DIR` and `AGENT_PIPE`.
+New installations store data in `%LOCALAPPDATA%\SpektraLab-WinRust`. If that folder is absent and `%LOCALAPPDATA%\SpektraLab\ui_settings.json` exists, the app reuses the earlier data directory. Back up existing catalogs before testing a new build.
 
-## Local data and feedback
+## Keyboard shortcuts
 
-New installations use `%LOCALAPPDATA%\SpektraLab-WinRust`. When that folder is absent and `%LOCALAPPDATA%\SpektraLab\ui_settings.json` exists, the port reuses the earlier Windows data folder in place. Back up existing catalogs before testing. Agent access defaults to off. Enabling it allows local tools to change catalogs and export images. When reporting issues, include reproduction steps, OS version and GPU. Strip locations, serial numbers and private paths from attachments.
+| Key | Action |
+| --- | --- |
+| `Y` | Compare the original and the print side by side |
+| `C` | Toggle cropping |
+| `Ctrl+Alt+H` | Open edit history |
+| `Ctrl+Shift+L` | Open the Light Table |
+| `Ctrl+E` | Choose the export format, dimensions and destination |
+| `Ctrl+,` | Open Settings |
 
-[Contributing](CONTRIBUTING.md) · [Origins and notices](NOTICE.md) · [Asset changes](CHANGELOG.txt)
+## Troubleshooting
 
-Windows software is [GPL-3.0-or-later](LICENSE). Andrea Volpato’s original spektrafilm profiles and their direct LUT derivatives are [CC BY-SA 4.0](SPEKTRAFILM_LICENSE.txt). See [NOTICE.md](NOTICE.md) for product profiles and ICC credits. The fork uses its own film-frame icon. The repository name identifies the upstream project. Follow the [upstream trademark guidance](../README.md#trademark) and use a distinct name and icon before distributing builds to others.
+| Symptom | What to check |
+| --- | --- |
+| Python cannot find `zstandard` | Run `python -m pip install zstandard` with the interpreter you use for the setup script. |
+| `Unexpected asset contents` | Check that the file and [inventory](docs/ASSET_SOURCES.tsv) come from the same revision. Review local edits before running setup again. |
+| Missing assets after moving the EXE | Keep the directory structure above and set `SPEKTRALAB_WINRUST_ROOT` to the `windows-rust/` directory containing both `assets/` and `src/`. |
+| HEIF export is unavailable | Check for a compatible Windows encoder. Export a JPEG or 16-bit TIFF to review the image in the meantime. |
+
+RAW cropping, color and HDR display behavior need testing on each camera and display. See [Windows test coverage](WINDOWS_MAC_PARITY.md) and the [Panasonic RAW checks](docs/WINDOWS_PANASONIC_RAW_ACCEPTANCE.md).
+
+## Local automation
+
+Run `.\target\release\SpektraLab-WinRust.exe cli tools` from `windows-rust/` to list available tools. Agent access defaults to off. Enabling access lets local tools modify catalogs and export photos.
+
+For MCP, go to **Settings → General**, enable agent access and copy the MCP configuration. The client starts the server with `SpektraLab-WinRust.exe mcp`. If the EXE is outside `PATH`, enter its full path in the configuration. Keep the desktop app running while using catalog tools.
+
+The default named pipe is `\\.\pipe\SpektraLab-WinRust-Agent-<USERNAME>`. Environment overrides for `ROOT`, `BACKEND`, `LOCALE_DIR` and `AGENT_PIPE` use the `SPEKTRALAB_WINRUST_` prefix first, then fall back to the older `SPEKTRALAB_` prefix.
+
+[Credits and licenses](NOTICE.md) · [Asset changes](CHANGELOG.txt) · [Reporting problems](CONTRIBUTING.md#report-a-problem-or-propose-a-fix)
