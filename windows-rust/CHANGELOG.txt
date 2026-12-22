@@ -1,0 +1,20 @@
+2026-12-22  Windows Rust source fork
+
+The Windows port contributors added the Rust and WGSL implementation under
+windows-rust/ and linked it from the English and Simplified Chinese home pages.
+The SpektraLab-WinRust name appears in the Windows binary, interface, four
+language packs, CLI, local automation and exported software metadata. This fork
+adds a film-frame icon. The former default data directory remains usable for
+existing installations. The catalog format and existing edits are unchanged.
+
+The port includes the 28 original film and paper profiles by Andrea Volpato
+from https://github.com/andreavolpato/spektrafilm at revision 3bb2c2d,
+their neutral filter table, five ICC profiles and five numerical test inputs.
+The original profiles and direct LUT derivatives remain under CC BY-SA 4.0.
+See SPEKTRAFILM_LICENSE.txt and NOTICE.md for attribution and ICC licenses.
+
+The Windows preparation script stages SpektraLab resources from the parent
+checkout. It compresses the spectral constants, the Cineon viewing table
+and two minilab tables with Zstandard. The Windows port makes no change to
+the numerical values. SpektraLab's separate product profiles are copied
+unchanged for local use. Source identifiers are in docs/ASSET_SOURCES.tsv.

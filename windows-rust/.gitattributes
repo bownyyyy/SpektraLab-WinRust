@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.npz binary
+*.icc binary
+*.png binary
+*.ico binary
+*.zst binary
+*.cam16 binary

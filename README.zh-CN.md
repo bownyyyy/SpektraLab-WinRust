@@ -1,4 +1,30 @@
-# SpektraLab
+# SpektraLab-WinRust
+
+**简体中文** · [English](README.md) · [Windows 编译说明](windows-rust/README.zh-CN.md) · [参与开发](windows-rust/CONTRIBUTING.md) · [来源和许可](windows-rust/NOTICE.md)
+
+这是 [SpektraLab](https://github.com/JamesQiu2005/SpektraLab) 的非官方 Windows 11 移植版。在同一张 RAW 上尝试不同的胶片和相纸，比较印相效果和原图。这个版本采用 Andrea Volpato 的 [spektrafilm](https://github.com/andreavolpato/spektrafilm) 光谱模型，用 Rust 和 WGSL 实现，通过 wgpu 调用 Direct3D 12。
+
+![SpektraLab-WinRust 冲洗工作区，左侧选择胶片与相纸，右侧为城市日落演示场景](windows-rust/docs/images/develop.zh-CN.png)
+
+*Windows 冲洗界面，画面为程序生成的演示图。*
+
+## 运行 Windows 版
+
+需要 Windows 11 x64、支持 Direct3D 12 的显卡、Rust 1.95 或更高版本的 MSVC 工具链、C++ 生成工具和 Windows SDK。资源准备可使用支持 Zstandard 的 Python 3.14，或给 Python 3.9–3.13 安装 `zstandard`。详见[完整说明](windows-rust/README.zh-CN.md)。
+
+在本 Fork 的根目录打开 PowerShell，运行以下命令。
+
+```powershell
+cd windows-rust
+python scripts/prepare_assets.py
+cargo run --locked -p spk-app
+```
+
+本 Fork 目前发布源码，独立维护 [Windows Rust 实现](windows-rust/)。下文保留上游原始说明，其中的应用下载、支持渠道和其他 Windows 客户端均属于上游项目。
+
+---
+
+## SpektraLab 上游原始说明
 
 [English](README.md) · **简体中文** · [spektralab.app](https://spektralab.app)
 

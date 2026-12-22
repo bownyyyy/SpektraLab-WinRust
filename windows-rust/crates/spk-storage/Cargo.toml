@@ -1,0 +1,25 @@
+[package]
+name = "spk-storage"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "SQLite .spkcatalog & .spksession engine, Linked Folders, read-only Capture One reader, 256-step SQLite Edit History, SettingsClipboard, LRU Storage, and Named-Pipe CLI/MCP Agent Server"
+
+[dependencies]
+spk-contracts.workspace = true
+rusqlite = { workspace = true, features = ["functions"] }
+kamadak-exif.workspace = true
+image.workspace = true
+rayon.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+uuid.workspace = true
+parking_lot.workspace = true
+crossbeam-channel.workspace = true
+thiserror.workspace = true
+anyhow.workspace = true
+log.workspace = true
+windows = { workspace = true, features = ["Win32_Security", "Win32_System_IO"] }
+tempfile.workspace = true

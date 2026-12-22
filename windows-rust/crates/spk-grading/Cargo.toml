@@ -1,0 +1,31 @@
+[package]
+name = "spk-grading"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Real-time Layer 2 WGSL grading, local masks & zero-DLL MaskDetector, log-space Poisson SOR repair, HDRRendition, .spkfull tile streamer, scopes, LightTable shaders, and RenderQueue scheduler"
+
+[dependencies]
+spk-contracts.workspace = true
+wgpu.workspace = true
+pollster.workspace = true
+image.workspace = true
+moxcms.workspace = true
+ruzstd.workspace = true
+rayon.workspace = true
+bytemuck.workspace = true
+half.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+uuid.workspace = true
+parking_lot.workspace = true
+crossbeam-channel.workspace = true
+thiserror.workspace = true
+anyhow.workspace = true
+log.workspace = true
+windows.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

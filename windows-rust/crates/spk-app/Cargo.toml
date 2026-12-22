@@ -1,0 +1,41 @@
+[package]
+name = "spk-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+default-run = "SpektraLab-WinRust"
+description = "Native Windows 11 eframe/egui darkroom studio application for SpektraLab-WinRust"
+
+[[bin]]
+name = "SpektraLab-WinRust"
+path = "src/main.rs"
+
+[dependencies]
+spk-contracts.workspace = true
+spk-engine.workspace = true
+spk-io.workspace = true
+spk-grading.workspace = true
+spk-storage.workspace = true
+eframe.workspace = true
+egui.workspace = true
+egui-wgpu.workspace = true
+wgpu.workspace = true
+pollster.workspace = true
+rfd.workspace = true
+image.workspace = true
+rayon.workspace = true
+bytemuck.workspace = true
+half.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+parking_lot.workspace = true
+crossbeam-channel.workspace = true
+anyhow.workspace = true
+log.workspace = true
+env_logger.workspace = true
+windows.workspace = true
+
+[build-dependencies]
+winresource.workspace = true

@@ -1,4 +1,28 @@
-# SpektraLab
+# SpektraLab-WinRust
+
+**English** · [简体中文](README.zh-CN.md) · [Windows build guide](windows-rust/README.md) · [Contributing](windows-rust/CONTRIBUTING.md) · [Credits and licenses](windows-rust/NOTICE.md)
+
+An unofficial Windows 11 port of [SpektraLab](https://github.com/JamesQiu2005/SpektraLab). Develop a RAW, change the film or paper and compare the print with your original. The Rust and WGSL implementation uses Direct3D 12 through wgpu and the spectral model from Andrea Volpato’s [spektrafilm](https://github.com/andreavolpato/spektrafilm).
+
+![SpektraLab-WinRust showing the film and paper controls beside a synthetic sunset scene](windows-rust/docs/images/develop.en.png)
+
+*The Windows Develop view with a generated demonstration image.*
+
+## Run the Windows port
+
+Start at the root of this fork with Windows 11 x64, a Direct3D 12 GPU, Rust 1.95+ MSVC, C++ Build Tools and the Windows SDK. Use Python 3.14 with Zstandard support or install `zstandard` for Python 3.9–3.13. See the [setup guide](windows-rust/README.md) for details.
+
+```powershell
+cd windows-rust
+python scripts/prepare_assets.py
+cargo run --locked -p spk-app
+```
+
+This fork publishes source. The [Windows Rust implementation](windows-rust/) is independently maintained. The application downloads, support links and other Windows clients described below belong to the upstream project.
+
+---
+
+## Original SpektraLab documentation
 
 **English** · [简体中文](README.zh-CN.md) · [spektralab.app](https://spektralab.app)
 
